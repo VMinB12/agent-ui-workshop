@@ -2,7 +2,7 @@
 
 'use no memo'
 
-import { flexRender, getCoreRowModel, useReactTable, type ColumnDef } from '@tanstack/react-table'
+import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table'
 import { ChevronDownIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
@@ -10,6 +10,9 @@ import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import type { SqlResultData, SqlResultRow } from '@/lib/chat-types'
 import { cn } from '@/lib/utils'
+
+const tableFeaturesForSqlResults = tableFeatures({})
+const columnHelper = createColumnHelper<typeof tableFeaturesForSqlResults, SqlResultRow>()
 
 const formatCellValue = (value: unknown) => {
   if (value == null) {
@@ -41,24 +44,24 @@ const EmptyState = () => (
 export const SqlResultPanel = ({ result }: { result: SqlResultData | null }) => {
   const [isSqlExpanded, setIsSqlExpanded] = useState(false)
 
-  const columns = useMemo<ColumnDef<SqlResultRow>[]>(() => {
+  const columns = useMemo(() => {
     if (!result) {
       return []
     }
 
-    return result.columns.map((columnName) => ({
-      accessorFn: (row) => row[columnName],
-      id: columnName,
-      header: () => columnName,
-      cell: ({ getValue }) => <span className="block whitespace-pre-wrap">{formatCellValue(getValue())}</span>,
-    }))
+    return result.columns.map((columnName) =>
+      columnHelper.accessor((row) => row[columnName], {
+        id: columnName,
+        header: () => columnName,
+        cell: ({ getValue }) => <span className="block whitespace-pre-wrap">{formatCellValue(getValue())}</span>,
+      }),
+    )
   }, [result])
 
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useTable({
+    features: tableFeaturesForSqlResults,
     data: result?.rows ?? [],
     columns,
-    getCoreRowModel: getCoreRowModel(),
   })
 
   if (!result) {
@@ -105,7 +108,7 @@ export const SqlResultPanel = ({ result }: { result: SqlResultData | null }) => 
                     className="min-w-40 border-r border-border/70 px-3 py-2 font-mono text-xs font-medium text-muted-foreground last:border-r-0"
                     key={header.id}
                   >
-                    {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
+                    {header.isPlaceholder ? null : <table.FlexRender header={header} />}
                   </th>
                 ))}
               </tr>
@@ -114,9 +117,9 @@ export const SqlResultPanel = ({ result }: { result: SqlResultData | null }) => 
           <tbody>
             {table.getRowModel().rows.map((row) => (
               <tr className="border-b border-border/60 align-top last:border-b-0" key={row.id}>
-                {row.getVisibleCells().map((cell) => (
+                {row.getAllCells().map((cell) => (
                   <td className="border-r border-border/60 px-3 py-2 text-foreground/90 last:border-r-0" key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    <table.FlexRender cell={cell} />
                   </td>
                 ))}
               </tr>

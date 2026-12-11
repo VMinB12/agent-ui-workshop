@@ -1,12 +1,14 @@
 'use client'
 
+import { Suspense } from 'react'
+
 import { AgentDataPanel } from '@/components/agent/agent-data-panel'
 import { AgentWorkspace } from '@/components/agent/agent-workspace'
 import { ChatMessageList } from '@/components/chat/chat-message-list'
 import { ChatHeader } from '@/components/chat/chat-header'
 import { useChatSession } from '@/hooks/use-chat-session'
 
-export default function Home() {
+const HomeContent = () => {
   const {
     activeAgent,
     activePanelState,
@@ -55,5 +57,13 @@ export default function Home() {
         hasDataPanel={activeAgent.dataPanel != null}
       />
     </main>
+  )
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={null}>
+      <HomeContent />
+    </Suspense>
   )
 }

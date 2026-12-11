@@ -17,7 +17,7 @@ def create_chat_router(
         adapter = await VercelAIAdapter.from_request(
             request,
             agent=agent,
-            sdk_version=6,
+            sdk_version=7,
         )
         return adapter.streaming_response(adapter.run_stream())
 
