@@ -6,8 +6,10 @@ dependencies:
   name: shadcn
   host: github.com
   resolved_commit: c666d3cf934de461faf5ebfb24717cf06ab3bbd5
-  version: 1.0.0
-  package_type: marketplace_plugin
+  version: unknown
+  virtual_path: skills/shadcn
+  is_virtual: true
+  package_type: claude_skill
   deployed_files:
   - .agents/skills/shadcn
   - .agents/skills/shadcn/LICENSE.md
@@ -57,21 +59,9 @@ dependencies:
     .agents/skills/shadcn/rules/styling.md: sha256:f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c
     .agents/skills/shadcn/rules/ui-sdk.md: sha256:acc2bf0736365ae8fed880d1113efbd99ee40c0992124054405f3e29b17f51df
     .agents/skills/shadcn/scripts/showcase-coverage.mjs: sha256:fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa
-  content_hash: sha256:8be60c363f5f1d1d9ed46e68e588b3c660b0567caa06498f42b3462f0b9cfee8
-  skill_subset:
-  - shadcn
-  declared_license: MIT
+  content_hash: sha256:3eb454d58a381f67e11901ad2aa73b73db74bf7ba7e8f4e8f5af7183202a5ddd
   carried_licenses:
-  - path: .apm/skills/migrate-radix-to-base/LICENSE.md
-    source: LICENSE.md
-    hash: sha256:1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f
-  - path: .apm/skills/shadcn/LICENSE.md
-    source: LICENSE.md
-    hash: sha256:1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f
-  - path: skills/migrate-radix-to-base/LICENSE.md
-    source: LICENSE.md
-    hash: sha256:1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f
-  - path: skills/shadcn/LICENSE.md
+  - path: LICENSE.md
     source: LICENSE.md
     hash: sha256:1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f
 - repo_url: vercel/ai
@@ -139,7 +129,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:bd5a676cf23df3a698b36081912fd70c0e4c7d6220358a393a13b35ee8da8328
+  content_hash: sha256:26a7acf6e234e26fc0efc785624947b9e3c9ff33cc2747a7b508ab11642f3569
 - kind: project-relative
   target: copilot
   value: .agents/skills/implement-ai-sdk-agent
@@ -157,7 +147,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:da218a39310842d10c84aaa592a39ebc95681bb990070d7e149abd00107f178a
+  content_hash: sha256:7e7d3b92baeb8d56f765fac1de8146c635e18b929cbed28872fd3fa4745b65b4
 - kind: project-relative
   target: copilot
   value: .agents/skills/implement-pydantic-ai-agent
@@ -175,15 +165,15 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:4dc7fee78381d54a94e01f1e5fe85329460f6d67563c148030326b76652fe35b
+  content_hash: sha256:3112c1013e11f1052de82d19e6a274b4bfb3dd22198e3965eb04f013627fd357
 - kind: project-relative
   target: copilot
   value: .agents/skills/shadcn
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: null
 - kind: project-relative
   target: copilot
@@ -191,8 +181,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f
 - kind: project-relative
   target: copilot
@@ -200,8 +190,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:d14f1e8deb946bce9f139aaca6554b63eb245faa71f86b2072c189ba35ab3944
 - kind: project-relative
   target: copilot
@@ -209,8 +199,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:35db91b1eef58b2abe01da9b88577de5a44e233b740cd93d692ddeeadd2afe4d
 - kind: project-relative
   target: copilot
@@ -218,8 +208,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:0ecc62d682727f68fc4937eed19960c706714fa084d44f63028d611ae02bf3d7
 - kind: project-relative
   target: copilot
@@ -227,8 +217,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:7d60ad6fec4d89a0d44ba5a3c9283d2fea0047af5467f9227040e20d927d39b7
 - kind: project-relative
   target: copilot
@@ -236,8 +226,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:6028f0b677912216822fdaf76ae6b8863c429916ed4a9626b73f4de4506f8ee4
 - kind: project-relative
   target: copilot
@@ -245,8 +235,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:8d9e3cec24dd01b11c5ba12196d0376a131797d9ad247ea624e66eb8bbf61b0e
 - kind: project-relative
   target: copilot
@@ -254,8 +244,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:07794119fe05ff735358b3f8ca30a8297617ab64dfb3901dce4d89fe5f443458
 - kind: project-relative
   target: copilot
@@ -263,8 +253,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:f774a3521897a62536a9865da7b48e8e5d9bbb0a2c7699c410bce727411cabec
 - kind: project-relative
   target: copilot
@@ -272,8 +262,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:a19e81c78843df255e85755e52659268d793845add845b34ad8091f62bff3af9
 - kind: project-relative
   target: copilot
@@ -281,8 +271,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:c541d661af159548744be3e27f79e7da710ab83f9afd448a4346f7ff1531d328
 - kind: project-relative
   target: copilot
@@ -290,8 +280,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:24dad0d9818bea251d7e20e48ae537c2ee42847feccf3f08c025167acec3a619
 - kind: project-relative
   target: copilot
@@ -299,8 +289,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:28800b5805110c478b354796b664b6962ce1c5c4c53e4a850f7472850222f603
 - kind: project-relative
   target: copilot
@@ -308,8 +298,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:8d696b4e45b7d0e337367248513bd9acebe8f3bcfd7b748c775e5a337c8f38c8
 - kind: project-relative
   target: copilot
@@ -317,8 +307,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05
 - kind: project-relative
   target: copilot
@@ -326,8 +316,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:df2753285e78ae87a7495c9b0904f0af6a349c768daa87a86d77bb9312665129
 - kind: project-relative
   target: copilot
@@ -335,8 +325,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:4b4610d487ddc9751f3cfe0c554a06560ac723fcc2460abad77a1d3c7c9a4b95
 - kind: project-relative
   target: copilot
@@ -344,8 +334,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:6996d0c1953382579aa0427ceb6b1812e45401f601fe9203c0074e9360607507
 - kind: project-relative
   target: copilot
@@ -353,8 +343,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c
 - kind: project-relative
   target: copilot
@@ -362,8 +352,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535
 - kind: project-relative
   target: copilot
@@ -371,8 +361,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c
 - kind: project-relative
   target: copilot
@@ -380,8 +370,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:acc2bf0736365ae8fed880d1113efbd99ee40c0992124054405f3e29b17f51df
 - kind: project-relative
   target: copilot
@@ -389,8 +379,8 @@ deployments:
   runtime: null
   scope: project
   owners:
-  - shadcn-ui/ui
-  active_owner: shadcn-ui/ui
+  - shadcn-ui/ui/skills/shadcn
+  active_owner: shadcn-ui/ui/skills/shadcn
   content_hash: sha256:fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa
 - kind: project-relative
   target: copilot
@@ -410,10 +400,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:4cd5e6f6abf3b050d55af33ad919e0a0bc6c74fe4e4668cf0aa04d45e1408284
-mcp_omissions:
-  shadcn:
-    declaration: sha256:160da58bfd2f2d15760ea7d3610e422ed125037548eed2895eeb86036ac29272
-    reason: only-apm
 local_deployed_files:
 - .agents/skills/brainstorm-agent
 - .agents/skills/brainstorm-agent/SKILL.md
@@ -424,8 +410,8 @@ local_deployed_files:
 - .github/instructions/main.instructions.md
 - .github/instructions/specs.instructions.md
 local_deployed_file_hashes:
-  .agents/skills/brainstorm-agent/SKILL.md: sha256:bd5a676cf23df3a698b36081912fd70c0e4c7d6220358a393a13b35ee8da8328
-  .agents/skills/implement-ai-sdk-agent/SKILL.md: sha256:da218a39310842d10c84aaa592a39ebc95681bb990070d7e149abd00107f178a
-  .agents/skills/implement-pydantic-ai-agent/SKILL.md: sha256:4dc7fee78381d54a94e01f1e5fe85329460f6d67563c148030326b76652fe35b
+  .agents/skills/brainstorm-agent/SKILL.md: sha256:26a7acf6e234e26fc0efc785624947b9e3c9ff33cc2747a7b508ab11642f3569
+  .agents/skills/implement-ai-sdk-agent/SKILL.md: sha256:7e7d3b92baeb8d56f765fac1de8146c635e18b929cbed28872fd3fa4745b65b4
+  .agents/skills/implement-pydantic-ai-agent/SKILL.md: sha256:3112c1013e11f1052de82d19e6a274b4bfb3dd22198e3965eb04f013627fd357
   .github/instructions/main.instructions.md: sha256:6418c8f429607de729d3a32c4c44a9ea3977f6fffede0438a254ca31a30f9ca1
   .github/instructions/specs.instructions.md: sha256:4cd5e6f6abf3b050d55af33ad919e0a0bc6c74fe4e4668cf0aa04d45e1408284

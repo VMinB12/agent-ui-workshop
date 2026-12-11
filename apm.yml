@@ -5,9 +5,7 @@ author: vincent.min
 
 dependencies:
   apm:
-    - git: shadcn-ui/ui
-      skills:
-        - shadcn
+    - shadcn-ui/ui/skills/shadcn
     - vercel/ai/skills/ai-sdk
   mcp: []
 includes: auto
