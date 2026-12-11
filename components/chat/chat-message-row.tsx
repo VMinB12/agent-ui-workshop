@@ -3,14 +3,14 @@
 import type { ChatStatus, UIMessage } from 'ai'
 
 import { Attachment, AttachmentInfo, AttachmentPreview, Attachments } from '@/components/ai-elements/attachments'
+import { MessageResponse } from '@/components/ai-elements/message'
 import { Persona, type PersonaState } from '@/components/ai-elements/persona'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Message, MessageContent } from '@/components/ui/message'
 import { cn } from '@/lib/utils'
 
-import { ChatMessagePart } from './chat-message-part'
-import { ChatReasoning } from './chat-reasoning'
-import { getMessageContentParts, getMessageFileParts, getMessageReasoningParts } from './chat-message-parts'
+import { getMessageFileParts, groupMessageParts } from './chat-message-parts'
+import { ChatTrace } from './chat-trace'
 
 type ChatMessageRowProps = {
   message: UIMessage
@@ -37,13 +37,16 @@ const MessageFileAttachments = ({ files }: { files: ReturnType<typeof getMessage
 
 export const ChatMessageRow = ({ message, status, isLastAssistantMessage }: ChatMessageRowProps) => {
   const fileParts = getMessageFileParts(message)
-  const reasoningParts = getMessageReasoningParts(message)
-  const contentParts = getMessageContentParts(message)
+  const runs = groupMessageParts(message)
   const isAssistant = message.role !== 'user'
-  const assistantPersonaState: PersonaState = status === 'streaming' && isLastAssistantMessage ? 'streaming' : 'idle'
-  const reasoningText = reasoningParts.map((part) => part.text).join('\n\n')
-  const isReasoningStreaming =
-    isAssistant && isLastAssistantMessage && status === 'streaming' && reasoningParts.length > 0
+  const isStreaming = isAssistant && isLastAssistantMessage && status === 'streaming'
+  const assistantPersonaState: PersonaState = isStreaming ? 'streaming' : 'idle'
+  const userText = isAssistant
+    ? ''
+    : runs
+        .filter((run) => run.type === 'text')
+        .map((run) => run.text)
+        .join('')
 
   return (
     <div className={cn('flex gap-2', isAssistant ? 'items-start' : 'items-end justify-end')}>
@@ -64,29 +67,20 @@ export const ChatMessageRow = ({ message, status, isLastAssistantMessage }: Chat
 
       <Message align={isAssistant ? 'start' : 'end'}>
         <MessageContent>
-          {isAssistant && reasoningText ? (
-            <ChatReasoning isStreaming={isReasoningStreaming} text={reasoningText} />
-          ) : null}
           {isAssistant ? (
-            contentParts.map((part, index) => (
-              <ChatMessagePart
-                isAssistant={isAssistant}
-                key={`${message.id}-${index}`}
-                messageId={message.id}
-                part={part}
-              />
-            ))
-          ) : contentParts.length > 0 ? (
+            runs.map((run) =>
+              run.type === 'text' ? (
+                <MessageResponse className="chat-assistant-copy" key={run.key}>
+                  {run.text}
+                </MessageResponse>
+              ) : (
+                <ChatTrace isStreaming={isStreaming} key={run.key} parts={run.parts} />
+              ),
+            )
+          ) : userText ? (
             <Bubble align="end" variant="muted">
               <BubbleContent className="chat-user-bubble text-chat-user-foreground">
-                {contentParts.map((part, index) => (
-                  <ChatMessagePart
-                    isAssistant={false}
-                    key={`${message.id}-${index}`}
-                    messageId={message.id}
-                    part={part}
-                  />
-                ))}
+                <MessageResponse>{userText}</MessageResponse>
               </BubbleContent>
             </Bubble>
           ) : null}
