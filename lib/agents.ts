@@ -125,4 +125,5 @@ export const agentDefinitions: Record<AgentId, AgentDefinition> = {
 
 export const agentList = Object.values(agentDefinitions)
 
-export const isAgentId = (value: string | null | undefined): value is AgentId => value === 'sql' || value === 'arxiv'
+export const isAgentId = (value: string | null | undefined): value is AgentId =>
+  typeof value === 'string' && (AGENT_IDS as readonly string[]).includes(value)

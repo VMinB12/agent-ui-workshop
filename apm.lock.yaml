@@ -129,7 +129,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:26a7acf6e234e26fc0efc785624947b9e3c9ff33cc2747a7b508ab11642f3569
+  content_hash: sha256:8207da00d499e7ee704048fbab82e159406a94e4f6355eefd2fe192b175e7e96
 - kind: project-relative
   target: copilot
   value: .agents/skills/implement-ai-sdk-agent
@@ -147,7 +147,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:7e7d3b92baeb8d56f765fac1de8146c635e18b929cbed28872fd3fa4745b65b4
+  content_hash: sha256:990d06fca138ec2b46c276209b742f63c357c32cfde1d6d1bd69a554acb9b53c
 - kind: project-relative
   target: copilot
   value: .agents/skills/implement-pydantic-ai-agent
@@ -165,7 +165,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:3112c1013e11f1052de82d19e6a274b4bfb3dd22198e3965eb04f013627fd357
+  content_hash: sha256:5865f022c46aee505e6616c32b56d5753446b18920d8d9ffc44cf32dfc6327d4
 - kind: project-relative
   target: copilot
   value: .agents/skills/shadcn
@@ -391,15 +391,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:6418c8f429607de729d3a32c4c44a9ea3977f6fffede0438a254ca31a30f9ca1
-- kind: project-relative
-  target: copilot
-  value: .github/instructions/specs.instructions.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:4cd5e6f6abf3b050d55af33ad919e0a0bc6c74fe4e4668cf0aa04d45e1408284
 local_deployed_files:
 - .agents/skills/brainstorm-agent
 - .agents/skills/brainstorm-agent/SKILL.md
@@ -408,10 +399,8 @@ local_deployed_files:
 - .agents/skills/implement-pydantic-ai-agent
 - .agents/skills/implement-pydantic-ai-agent/SKILL.md
 - .github/instructions/main.instructions.md
-- .github/instructions/specs.instructions.md
 local_deployed_file_hashes:
-  .agents/skills/brainstorm-agent/SKILL.md: sha256:26a7acf6e234e26fc0efc785624947b9e3c9ff33cc2747a7b508ab11642f3569
-  .agents/skills/implement-ai-sdk-agent/SKILL.md: sha256:7e7d3b92baeb8d56f765fac1de8146c635e18b929cbed28872fd3fa4745b65b4
-  .agents/skills/implement-pydantic-ai-agent/SKILL.md: sha256:3112c1013e11f1052de82d19e6a274b4bfb3dd22198e3965eb04f013627fd357
+  .agents/skills/brainstorm-agent/SKILL.md: sha256:8207da00d499e7ee704048fbab82e159406a94e4f6355eefd2fe192b175e7e96
+  .agents/skills/implement-ai-sdk-agent/SKILL.md: sha256:990d06fca138ec2b46c276209b742f63c357c32cfde1d6d1bd69a554acb9b53c
+  .agents/skills/implement-pydantic-ai-agent/SKILL.md: sha256:5865f022c46aee505e6616c32b56d5753446b18920d8d9ffc44cf32dfc6327d4
   .github/instructions/main.instructions.md: sha256:6418c8f429607de729d3a32c4c44a9ea3977f6fffede0438a254ca31a30f9ca1
-  .github/instructions/specs.instructions.md: sha256:4cd5e6f6abf3b050d55af33ad919e0a0bc6c74fe4e4668cf0aa04d45e1408284
