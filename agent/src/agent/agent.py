@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import io
-from contextlib import redirect_stdout
 from pathlib import Path
 
 import duckdb
@@ -41,13 +39,12 @@ def query(sql_query: str) -> str:
     """Run a SQL query and return a truncated preview of the result."""
     try:
         with _connect() as conn:
-            buffer = io.StringIO()
-            with redirect_stdout(buffer):
-                # DuckDB handles preview truncation in show().
-                conn.sql(sql_query).show()
-            return buffer.getvalue().strip() or '(no rows)'
+            relation = conn.sql(sql_query)
+            if relation is not None:
+                return str(relation).strip() or '(no rows)'
     except Exception as e:
         raise pydantic_ai.ModelRetry(f'Failed to run SQL query: {e}') from e
+    raise pydantic_ai.ModelRetry('Failed to run SQL query: no result to preview')
 
 
 @agent.tool_plain
