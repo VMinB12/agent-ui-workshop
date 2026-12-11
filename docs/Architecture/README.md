@@ -2,7 +2,7 @@
 
 ## System Overview
 
-Agent UI Workshop is a fullstack chatbot platform that pairs a **Next.js/React frontend** with either a **Next.js API route** (TypeScript, AI SDK) or a **FastAPI server** (Python, Pydantic AI) as the agent backend. The two siddes communicate via the [Vercel AI streaming protocol](https://sdk.vercel.ai/docs/ai-sdk-ui/stream-protocol), which makes the frontend backend-agnostic.
+Agent UI Workshop is a fullstack chatbot platform that pairs a **Next.js/React frontend** with either a **Next.js API route** (TypeScript, AI SDK) or a **FastAPI server** (Python, Pydantic AI) as the agent backend. The two sides communicate via the [Vercel AI streaming protocol](https://sdk.vercel.ai/docs/ai-sdk-ui/stream-protocol), which makes the frontend backend-agnostic.
 
 The defining feature is the **live data panel**: agents can stream typed structured data alongside their text response. The panel subscribes to these data events and updates in real time without breaking the chat stream.
 
@@ -13,10 +13,10 @@ The defining feature is the **live data panel**: agents can stream typed structu
 ```
 Browser
 │
-├── ChatMessageList          (renders chat messages)
-│     └── ChatMessageRow → ChatMessageParts
-│                             ├── text parts (ai-elements <Message>)
-│                             └── tool-call parts (ai-elements <Tool>)
+├── ChatMessageList          (renders chat messages + MessageScroller)
+│     └── ChatMessageRow → groupMessageParts()
+│                             ├── text runs       (Markdown via Streamdown)
+│                             └── trace runs      (ChatTrace: reasoning + tool calls via shadcn <Trace>)
 │
 ├── AgentDataPanel           (renders live structured data)
 │     └── activeAgent.dataPanel.render(panelState)
@@ -27,8 +27,9 @@ Browser
       ├── useChat (Vercel AI SDK)   ──POST──►  agent endpoint
       │     └── onData(dataPart)              │
       │           │                           │  SSE stream
-      │           ▼                           │  (text + data parts)
-      └── applyDataPart → panelState  ◄───────┘
+      │           ▼                           │  (text, reasoning, tools, data parts)
+      └── chat-storage (sessionStorage) ◄─────┘
+            └── applyDataPart → panelState
 ```
 
 ---
@@ -43,8 +44,8 @@ Browser
 
 Each agent backend receives the request, runs the agent loop, and streams an SSE response using the Vercel AI streaming protocol. The stream contains:
 
-- **Text delta** chunks — incrementally rendered in the chat as the model writes.
-- **Tool call / result** parts — rendered as collapsible tool cards.
+- **Text delta** chunks — incrementally rendered as Markdown in the chat as the model writes.
+- **Reasoning & tool call** parts — grouped in chronological order and rendered as collapsible `<Trace>` rows.
 - **Data parts** — typed structured payloads sent by agent tools (e.g., SQL rows, arXiv papers). These are **not** part of the model's text; they are app-level messages piggybacking on the stream.
 
 ### 3. Frontend receives data parts
@@ -59,16 +60,18 @@ Each agent backend receives the request, runs the agent loop, and streams an SSE
 
 ## Key Components
 
-| Component / Module  | Location                                | Responsibility                                                                |
-| ------------------- | --------------------------------------- | ----------------------------------------------------------------------------- |
-| `useChatSession`    | `hooks/use-chat-session.ts`             | Orchestrates `useChat`, panel state accumulation, and agent switching         |
-| `agentDefinitions`  | `lib/agents.ts`                         | Registry of all agents — endpoint, data panel definition, starter suggestions |
-| `WorkshopDataParts` | `lib/chat-types.ts`                     | TypeScript types for every data part shape; single source of truth            |
-| `AgentWorkspace`    | `components/agent/agent-workspace.tsx`  | Split-pane layout: chat pane + optional data pane                             |
-| `AgentDataPanel`    | `components/agent/agent-data-panel.tsx` | Renders the active agent's panel using its `render()` function                |
-| `ChatMessageList`   | `components/chat/chat-message-list.tsx` | Scrollable message list, submit + stop controls                               |
-| `ChatMessageRow`    | `components/chat/chat-message-row.tsx`  | Renders one message (user or assistant)                                       |
-| `ChatHeader`        | `components/chat/chat-header.tsx`       | Agent switcher dropdown                                                       |
+| Component / Module  | Location                                | Responsibility                                                                               |
+| ------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `useChatSession`    | `hooks/use-chat-session.ts`             | Orchestrates `useChat`, `sessionStorage` sync, panel state, agent switching, and `clearChat` |
+| `chat-storage`      | `lib/chat-storage.ts`                   | Per-agent `sessionStorage` store for messages and panel state                                |
+| `agentDefinitions`  | `lib/agents.ts`                         | Registry of all agents — endpoint, data panel definition, starter suggestions                |
+| `WorkshopDataParts` | `lib/chat-types.ts`                     | TypeScript types for every data part shape; single source of truth                           |
+| `AgentWorkspace`    | `components/agent/agent-workspace.tsx`  | Split-pane layout: chat pane + optional data pane                                            |
+| `AgentDataPanel`    | `components/agent/agent-data-panel.tsx` | Renders the active agent's panel using its `render()` function                               |
+| `ChatMessageList`   | `components/chat/chat-message-list.tsx` | Scrollable message list (`MessageScroller`), submit + stop controls                          |
+| `ChatMessageRow`    | `components/chat/chat-message-row.tsx`  | Renders one message (user bubble or assistant runs + attachments)                            |
+| `ChatTrace`         | `components/chat/chat-trace.tsx`        | Renders grouped reasoning and tool-call steps inside a shadcn `<Trace>`                      |
+| `ChatHeader`        | `components/chat/chat-header.tsx`       | Agent switcher dropdown and New chat button                                                  |
 
 ---
 
@@ -89,12 +92,12 @@ An agent is registered in `lib/agents.ts` as an `AgentDefinition` object:
     title: 'My Panel',
     createState: () => initialState,
     applyDataPart: (state, dataPart) => { /* accumulate incoming data */ return newState },
-    render: ({ state, updateState }) => <MyPanelComponent state={state} />,
+    render: ({ state, updateState }) => createElement(MyPanelComponent, { state, updateState }),
   }),
 }
 ```
 
-The `AgentId` union type must also be updated to include the new id.
+Add the new id to `AGENT_IDS` in `lib/agents.ts` (`AgentId` and `isAgentId` derive from it automatically).
 
 ---
 
@@ -130,19 +133,19 @@ Both patterns produce streams that the same frontend `useChat` hook can consume.
 
 ## Technology Stack
 
-| Layer               | Technology                     | Rationale                                                       |
-| ------------------- | ------------------------------ | --------------------------------------------------------------- |
-| Frontend framework  | Next.js 15, React 19           | App Router, server components, API routes                       |
-| Styling             | Tailwind CSS 4                 | Utility-first, semantic tokens                                  |
-| AI SDK (frontend)   | `@ai-sdk/react` `useChat`      | Official Vercel hook; handles SSE, message state, streaming     |
-| AI SDK (TS backend) | `ai` — `ToolLoopAgent`, `tool` | Agentic tool loop with streaming data parts                     |
-| Python backend      | FastAPI + Pydantic AI          | Async-native, type-safe, Vercel AI compat via `VercelAIAdapter` |
-| UI components       | ai-elements, shadcn/ui         | Pre-built chat and data display primitives                      |
-| URL state           | nuqs                           | `?agent=` query param without boilerplate                       |
+| Layer               | Technology                      | Rationale                                                         |
+| ------------------- | ------------------------------- | ----------------------------------------------------------------- |
+| Frontend framework  | Next.js 16, React 19            | App Router, server components, API routes                         |
+| Styling             | Tailwind CSS 4                  | Utility-first, semantic tokens                                    |
+| AI SDK (frontend)   | `@ai-sdk/react` `useChat`       | Official Vercel hook; handles SSE, message state, streaming       |
+| AI SDK (TS backend) | `ai` — `ToolLoopAgent`, `tool`  | Agentic tool loop with streaming data parts                       |
+| Python backend      | FastAPI + Pydantic AI           | Async-native, type-safe, Vercel AI compat via `VercelAIAdapter`   |
+| UI components       | shadcn/ui (Base UI, Vega style) | Native primitives (`Trace`, `Bubble`, `Attachment`, `InputGroup`) |
+| URL state           | nuqs                            | `?agent=` query param without boilerplate                         |
 
 ## Key Constraints & Trade-offs
 
-- **No persistence by design.** Chat history and panel state are in-memory only. This keeps the codebase minimal and focused on the agent/UI interaction loop.
+- **No backend persistence by design.** Current chat history and panel state are kept per tab in `sessionStorage` so page refreshes don't drop work, while avoiding a database or multi-thread history UI.
 - **Two backend patterns in one project.** Trade-off: slightly more surface area to understand. Benefit: participants can pick the stack they prefer without switching projects.
 - **File size cap (~100 lines).** Keeps each module focused and prevents abstraction creep. Encourages splitting rather than growing.
 - **`WorkshopDataParts` is a shared contract.** Adding a new data part type requires editing this type and both the backend tool and the agent definition. This deliberate coupling makes the data flow explicit.
