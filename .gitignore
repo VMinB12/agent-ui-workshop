@@ -46,8 +46,9 @@ next-env.d.ts
 **/*.pyo
 **/*.pyd
 
-# skills
+# skills & apm deployed files
 .agents
+.github/instructions/
 
 # APM dependencies
 apm_modules/

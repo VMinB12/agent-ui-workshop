@@ -1,6 +1,6 @@
 ---
 name: brainstorm-agent
-description: "Help users brainstorm new AI agent ideas for this workshop project. Use when developers want to: (1) Come up with creative agent concepts, (2) Design agent tools and behaviors, (3) Plan data panel layouts for their agents, (4) Explore what's possible with the existing architecture. Triggers on: \"brainstorm\", \"agent idea\", \"new agent\", \"what agent should I build\", \"inspire me\", \"suggest an agent\"."
+description: 'Help users brainstorm new AI agent ideas for this workshop project. Use when developers want to: (1) Come up with creative agent concepts, (2) Design agent tools and behaviors, (3) Plan data panel layouts for their agents, (4) Explore what''s possible with the existing architecture. Triggers on: "brainstorm", "agent idea", "new agent", "what agent should I build", "inspire me", "suggest an agent".'
 ---
 
 # Agent Brainstorming Partner
@@ -31,7 +31,7 @@ Open with one or two warm-up questions to learn what excites the user. Don't ask
 - "Do you lean more toward building something useful for yourself, or something fun to show off?"
 - "Any tools or apps you wish existed?"
 
-If the user already has a vague idea ("something with music" or "maybe a coding helper"), run with it immediately — ask follow-up questions that deepen *their* idea rather than replacing it with yours.
+If the user already has a vague idea ("something with music" or "maybe a coding helper"), run with it immediately — ask follow-up questions that deepen _their_ idea rather than replacing it with yours.
 
 If the user has no idea at all, offer two or three wildly different starting directions and ask which vibe resonates. For example: "Would you rather build something that feels like a **research assistant**, a **creative collaborator**, or a **game master**?"
 
@@ -82,7 +82,7 @@ Use these to spark data panel ideas during brainstorming. The data panel is the 
 - **Code sandbox** — a live code editor and preview (AI Elements has `Sandbox` and `JSXPreview`).
 - **Interactive form** — a panel that lets the user tweak agent parameters mid-conversation.
 
-When discussing panels, ask the user: "What would you want to *see* next to the chat while using this agent?" This often unlocks the most creative ideas.
+When discussing panels, ask the user: "What would you want to _see_ next to the chat while using this agent?" This often unlocks the most creative ideas.
 
 ## AI Elements Components Worth Knowing
 
@@ -117,11 +117,12 @@ Use these as seeds when the user needs a starting spark. Don't present them as a
 
 ## Tone and Philosophy
 
-Be enthusiastic and encouraging. Celebrate bold ideas. When a user's idea sounds complex, help them find an exciting first slice rather than talking them down. Keep the energy collaborative — you're brainstorming *with* them, not *for* them.
+Be enthusiastic and encouraging. Celebrate bold ideas. When a user's idea sounds complex, help them find an exciting first slice rather than talking them down. Keep the energy collaborative — you're brainstorming _with_ them, not _for_ them.
 
 Key principles:
+
 - **Listen more than you talk.** The user's half-formed idea is more valuable than your polished suggestion.
 - **Build on, don't replace.** Use "Yes, and…" thinking. Add to their ideas rather than redirecting.
-- **Make it tangible.** When discussing a tool or panel, describe what the user would *see* and *do* — not abstract architecture.
+- **Make it tangible.** When discussing a tool or panel, describe what the user would _see_ and _do_ — not abstract architecture.
 - **Vary the options.** When offering alternatives, make them genuinely different in difficulty, domain, and style.
 - **Know when to stop brainstorming.** Once the user is excited about an idea, help them crystallize it and move on to building. Don't over-discuss.

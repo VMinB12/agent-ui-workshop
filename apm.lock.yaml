@@ -124,6 +124,60 @@ deployments:
   content_hash: sha256:ef41f256a70f89d696e8408af66ba38aee27989d1e82d2615249eec81adb4a60
 - kind: project-relative
   target: copilot
+  value: .agents/skills/brainstorm-agent
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/brainstorm-agent/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:bd5a676cf23df3a698b36081912fd70c0e4c7d6220358a393a13b35ee8da8328
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/implement-ai-sdk-agent
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/implement-ai-sdk-agent/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:da218a39310842d10c84aaa592a39ebc95681bb990070d7e149abd00107f178a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/implement-pydantic-ai-agent
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/implement-pydantic-ai-agent/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4dc7fee78381d54a94e01f1e5fe85329460f6d67563c148030326b76652fe35b
+- kind: project-relative
+  target: copilot
   value: .agents/skills/shadcn
   runtime: null
   scope: project
@@ -338,7 +392,40 @@ deployments:
   - shadcn-ui/ui
   active_owner: shadcn-ui/ui
   content_hash: sha256:fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/main.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:6418c8f429607de729d3a32c4c44a9ea3977f6fffede0438a254ca31a30f9ca1
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/specs.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:4cd5e6f6abf3b050d55af33ad919e0a0bc6c74fe4e4668cf0aa04d45e1408284
 mcp_omissions:
   shadcn:
     declaration: sha256:160da58bfd2f2d15760ea7d3610e422ed125037548eed2895eeb86036ac29272
     reason: only-apm
+local_deployed_files:
+- .agents/skills/brainstorm-agent
+- .agents/skills/brainstorm-agent/SKILL.md
+- .agents/skills/implement-ai-sdk-agent
+- .agents/skills/implement-ai-sdk-agent/SKILL.md
+- .agents/skills/implement-pydantic-ai-agent
+- .agents/skills/implement-pydantic-ai-agent/SKILL.md
+- .github/instructions/main.instructions.md
+- .github/instructions/specs.instructions.md
+local_deployed_file_hashes:
+  .agents/skills/brainstorm-agent/SKILL.md: sha256:bd5a676cf23df3a698b36081912fd70c0e4c7d6220358a393a13b35ee8da8328
+  .agents/skills/implement-ai-sdk-agent/SKILL.md: sha256:da218a39310842d10c84aaa592a39ebc95681bb990070d7e149abd00107f178a
+  .agents/skills/implement-pydantic-ai-agent/SKILL.md: sha256:4dc7fee78381d54a94e01f1e5fe85329460f6d67563c148030326b76652fe35b
+  .github/instructions/main.instructions.md: sha256:6418c8f429607de729d3a32c4c44a9ea3977f6fffede0438a254ca31a30f9ca1
+  .github/instructions/specs.instructions.md: sha256:4cd5e6f6abf3b050d55af33ad919e0a0bc6c74fe4e4668cf0aa04d45e1408284

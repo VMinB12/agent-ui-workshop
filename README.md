@@ -34,11 +34,14 @@ Then run:
 npm run setup
 npm run prepare
 npm run dev
+apm install --target copilot # or claude, cursor, codex, etc.
 ```
 
 `npm run setup` installs the frontend, shared JavaScript dependencies, and sets up the Python environment.
-`npm run prepare` installs the git hooks and downloads the workshop data/docs.
+`npm run prepare` installs the git hooks and downloads the workshop data.
 `npm run dev` starts the Next.js app on `http://localhost:3000` and the Python API on `http://127.0.0.1:8000`.
+
+`apm install` installs the project's agent skills and instructions (from `apm.yml` and `.apm/`) for your AI coding agent.
 
 ## Build Your Own Agent
 

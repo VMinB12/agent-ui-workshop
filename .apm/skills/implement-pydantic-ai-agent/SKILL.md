@@ -216,7 +216,7 @@ export type WorkshopDataParts = {
   'sql-result': SqlResultData
   'arxiv-search-results': ArxivSearchResultsData
   'arxiv-paper': ArxivPaperData
-  'my-results': MyResultData  // <-- add here
+  'my-results': MyResultData // <-- add here
 }
 ```
 
@@ -227,8 +227,7 @@ The key `'my-results'` corresponds to the `type: 'data-my-results'` used in `Dat
 ```ts
 export const isMyResultDataPart = (
   dataPart: WorkshopDataPart,
-): dataPart is Extract<WorkshopDataPart, { type: 'data-my-results' }> =>
-  dataPart.type === 'data-my-results'
+): dataPart is Extract<WorkshopDataPart, { type: 'data-my-results' }> => dataPart.type === 'data-my-results'
 ```
 
 ## Step 5: Build the Data Panel Component (if using the data panel)
@@ -243,12 +242,8 @@ import type { MyResultData } from '@/lib/chat-types'
 const EmptyState = () => (
   <div className="flex h-full min-h-72 items-center justify-center rounded-3xl border border-border/80 bg-card px-6 text-center shadow-sm">
     <div className="max-w-sm space-y-2">
-      <p className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-        Awaiting results
-      </p>
-      <p className="text-sm text-muted-foreground">
-        Results will appear here when the agent runs a display tool.
-      </p>
+      <p className="text-lg font-semibold tracking-[-0.02em] text-foreground">Awaiting results</p>
+      <p className="text-sm text-muted-foreground">Results will appear here when the agent runs a display tool.</p>
     </div>
   </div>
 )
