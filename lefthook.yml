@@ -5,7 +5,7 @@ pre-commit:
       glob: "*.{ts,tsx,js,jsx}"
       exclude:
         - ".agents/**"
-      run: npm run lint --no-warn-ignored {staged_files}
+      run: npm run lint -- --no-warn-ignored {staged_files}
     format:
       glob: "*.{ts,tsx,js,jsx,json,md,css}"
       exclude:
