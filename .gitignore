@@ -48,3 +48,6 @@ next-env.d.ts
 
 # skills
 .agents
+
+# APM dependencies
+apm_modules/

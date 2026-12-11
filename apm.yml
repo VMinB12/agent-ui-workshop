@@ -4,7 +4,11 @@ description: APM project for agent-ui-workshop
 author: vincent.min
 
 dependencies:
-  apm: []
+  apm:
+    - git: shadcn-ui/ui
+      skills:
+        - shadcn
+    - vercel/ai/skills/ai-sdk
   mcp: []
 includes: auto
 scripts: {}
