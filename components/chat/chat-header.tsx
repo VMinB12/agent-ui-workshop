@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,18 +11,27 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { ChevronDownIcon } from 'lucide-react'
+import { ChevronDownIcon, RotateCcwIcon } from 'lucide-react'
 
 import { isAgentId, type AgentDefinition, type AgentId } from '@/lib/agents'
 
 type ChatHeaderProps = {
   endpoint: string
   agents: AgentDefinition[]
+  hasMessages: boolean
   selectedAgentId: AgentId
   onAgentSelect: (agentId: AgentId) => void
+  onClearChat: () => void
 }
 
-export const ChatHeader = ({ endpoint, agents, selectedAgentId, onAgentSelect }: ChatHeaderProps) => {
+export const ChatHeader = ({
+  endpoint,
+  agents,
+  hasMessages,
+  selectedAgentId,
+  onAgentSelect,
+  onClearChat,
+}: ChatHeaderProps) => {
   const selectedAgent = agents.find((agent) => agent.id === selectedAgentId) ?? agents[0]
 
   return (
@@ -81,8 +91,16 @@ export const ChatHeader = ({ endpoint, agents, selectedAgentId, onAgentSelect }:
           </DropdownMenu>
         </div>
 
-        <div className="max-w-xl space-y-2 sm:text-right">
-          <p className="text-sm leading-6 text-muted-foreground">{selectedAgent.description}</p>
+        <div className="flex flex-col gap-2 sm:items-end sm:text-right">
+          <div className="flex items-center gap-3">
+            <p className="max-w-xl text-sm leading-6 text-muted-foreground">{selectedAgent.description}</p>
+            {hasMessages ? (
+              <Button onClick={onClearChat} size="sm" variant="outline">
+                <RotateCcwIcon data-icon="inline-start" />
+                New chat
+              </Button>
+            ) : null}
+          </div>
           <p className="max-h-0 overflow-hidden text-xs text-muted-foreground opacity-0 transition-all duration-200 group-hover/title:max-h-10 group-hover/title:opacity-100">
             Endpoint:{' '}
             <code className="font-mono text-primary/85" suppressHydrationWarning>

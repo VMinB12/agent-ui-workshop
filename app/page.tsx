@@ -14,6 +14,7 @@ const HomeContent = () => {
     activePanelState,
     agentId,
     agents,
+    clearChat,
     endpoint,
     error,
     lastAssistantMessageId,
@@ -41,7 +42,14 @@ const HomeContent = () => {
 
   return (
     <main className="chat-shell mx-auto flex h-dvh w-full max-w-7xl flex-col overflow-hidden p-4 sm:p-8">
-      <ChatHeader agents={agents} endpoint={endpoint} onAgentSelect={setAgentId} selectedAgentId={agentId} />
+      <ChatHeader
+        agents={agents}
+        endpoint={endpoint}
+        hasMessages={messages.length > 0}
+        onAgentSelect={setAgentId}
+        onClearChat={clearChat}
+        selectedAgentId={agentId}
+      />
 
       <AgentWorkspace
         chatPane={chatPane}
