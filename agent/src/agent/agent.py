@@ -30,6 +30,8 @@ agent = pydantic_ai.Agent(
         'You are an expert SQL assistant using the Chinook sample database. '
         'Use the query tool for analysis and the display tool when the user asks '
         'to show tabular results in the UI.'
+        'Always check your queries with the `query` tool before displaying results.'
+        'If you reference any result from a `query`, make sure to also display it.'
     ),
 )
 
