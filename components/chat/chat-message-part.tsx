@@ -2,8 +2,9 @@
 
 import { MessageResponse } from '@/components/ai-elements/message'
 import { cn } from '@/lib/utils'
+import { isToolUIPart } from 'ai'
 
-import { getMessageContentParts, isTextPart, isToolPart } from './chat-message-parts'
+import { getMessageContentParts, isTextPart } from './chat-message-parts'
 import { ChatToolPart } from './chat-tool-part'
 
 type ChatMessagePartProps = {
@@ -19,7 +20,7 @@ export const ChatMessagePart = ({ messageId, part, isAssistant }: ChatMessagePar
     )
   }
 
-  if (!isToolPart(part)) {
+  if (!isToolUIPart(part)) {
     return null
   }
 

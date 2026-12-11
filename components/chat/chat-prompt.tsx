@@ -26,6 +26,7 @@ import {
   usePromptInputAttachments,
 } from '@/components/ai-elements/prompt-input'
 import { Suggestion, Suggestions } from '@/components/ai-elements/suggestion'
+import { DropdownMenuGroup } from '@/components/ui/dropdown-menu'
 
 type ChatPromptProps = {
   isConversationEmpty: boolean
@@ -160,9 +161,11 @@ export const ChatPrompt = ({ isConversationEmpty, status, onStop, onSubmit, star
         <PromptInputFooter>
           <PromptInputTools>
             <PromptInputActionMenu>
-              <PromptInputActionMenuTrigger />
+              <PromptInputActionMenuTrigger aria-label="Add attachments" />
               <PromptInputActionMenuContent>
-                <PromptInputActionAddAttachments />
+                <DropdownMenuGroup>
+                  <PromptInputActionAddAttachments />
+                </DropdownMenuGroup>
               </PromptInputActionMenuContent>
             </PromptInputActionMenu>
           </PromptInputTools>

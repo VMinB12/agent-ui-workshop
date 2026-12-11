@@ -1,35 +1,75 @@
 'use client'
 
-import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput, type ToolPart } from '@/components/ai-elements/tool'
+import { getToolName, type DynamicToolUIPart, type ToolUIPart } from 'ai'
+import { WrenchIcon } from 'lucide-react'
 
-type ChatToolPartProps = {
-  part: ToolPart
+import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'
+import {
+  Trace,
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '@/components/ui/trace'
+
+type ToolPart = ToolUIPart | DynamicToolUIPart
+
+const stateLabels: Record<ToolPart['state'], string> = {
+  'input-streaming': 'Pending',
+  'input-available': 'Running',
+  'approval-requested': 'Awaiting approval',
+  'approval-responded': 'Responded',
+  'output-available': 'Completed',
+  'output-error': 'Error',
+  'output-denied': 'Denied',
 }
 
-export const ChatToolPart = ({ part }: ChatToolPartProps) => {
-  const isOpenByDefault = part.state === 'output-available' || part.state === 'output-error'
-
-  if (part.type === 'dynamic-tool') {
-    const dynamicToolName = typeof part.toolName === 'string' ? part.toolName : 'dynamic-tool'
-
-    return (
-      <Tool className="border-chat-tool-border/70 bg-transparent" defaultOpen={isOpenByDefault}>
-        <ToolHeader state={part.state} toolName={dynamicToolName} type={part.type} />
-        <ToolContent>
-          <ToolInput input={part.input} />
-          <ToolOutput errorText={part.errorText} output={part.output} />
-        </ToolContent>
-      </Tool>
-    )
-  }
-
-  return (
-    <Tool className="border-chat-tool-border/70 bg-transparent" defaultOpen={isOpenByDefault}>
-      <ToolHeader state={part.state} type={part.type} />
-      <ToolContent>
-        <ToolInput input={part.input} />
-        <ToolOutput errorText={part.errorText} output={part.output} />
-      </ToolContent>
-    </Tool>
-  )
+const getTraceStatus = (state: ToolPart['state']): 'error' | 'running' | 'pending' | undefined => {
+  if (state === 'output-error') return 'error'
+  if (state === 'input-available') return 'running'
+  if (state === 'input-streaming') return 'pending'
+  return undefined
 }
+
+export const ChatToolPart = ({ part, defaultOpen = false }: { part: ToolPart; defaultOpen?: boolean }) => (
+  <Trace>
+    <TraceCollapsible defaultOpen={defaultOpen}>
+      <TraceCollapsibleTrigger>
+        <TraceLine status={getTraceStatus(part.state)}>
+          <TraceIcon>
+            <WrenchIcon />
+          </TraceIcon>
+          <TraceTitle>
+            {getToolName(part)} · {stateLabels[part.state]}
+          </TraceTitle>
+        </TraceLine>
+      </TraceCollapsibleTrigger>
+      <TraceCollapsibleContent className="flex flex-col gap-2">
+        {part.input !== undefined ? (
+          <div>
+            <p className="mb-1 text-xs font-medium">Parameters</p>
+            <CodeBlock size="sm">
+              <CodeBlockContent wrap>{JSON.stringify(part.input, null, 2)}</CodeBlockContent>
+            </CodeBlock>
+          </div>
+        ) : null}
+        {part.state === 'output-error' && part.errorText ? (
+          <CodeBlock size="sm" variant="destructive">
+            <CodeBlockContent wrap>{part.errorText}</CodeBlockContent>
+          </CodeBlock>
+        ) : part.state === 'output-available' ? (
+          <div>
+            <p className="mb-1 text-xs font-medium">Result</p>
+            <CodeBlock size="sm">
+              <CodeBlockContent wrap>
+                {typeof part.output === 'string' ? part.output : JSON.stringify(part.output, null, 2)}
+              </CodeBlockContent>
+            </CodeBlock>
+          </div>
+        ) : null}
+      </TraceCollapsibleContent>
+    </TraceCollapsible>
+  </Trace>
+)

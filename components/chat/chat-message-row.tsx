@@ -3,12 +3,13 @@
 import type { ChatStatus, UIMessage } from 'ai'
 
 import { Attachment, AttachmentInfo, AttachmentPreview, Attachments } from '@/components/ai-elements/attachments'
-import { Message, MessageContent } from '@/components/ai-elements/message'
 import { Persona, type PersonaState } from '@/components/ai-elements/persona'
-import { Reasoning, ReasoningContent, ReasoningTrigger } from '@/components/ai-elements/reasoning'
+import { Bubble, BubbleContent } from '@/components/ui/bubble'
+import { Message, MessageContent } from '@/components/ui/message'
 import { cn } from '@/lib/utils'
 
 import { ChatMessagePart } from './chat-message-part'
+import { ChatReasoning } from './chat-reasoning'
 import { getMessageContentParts, getMessageFileParts, getMessageReasoningParts } from './chat-message-parts'
 
 type ChatMessageRowProps = {
@@ -61,26 +62,34 @@ export const ChatMessageRow = ({ message, status, isLastAssistantMessage }: Chat
         )
       ) : null}
 
-      <Message from={message.role}>
-        <MessageContent
-          className={cn(
-            isAssistant ? 'border-none bg-transparent px-0 py-0' : 'chat-user-bubble text-chat-user-foreground',
-          )}
-        >
+      <Message align={isAssistant ? 'start' : 'end'}>
+        <MessageContent>
           {isAssistant && reasoningText ? (
-            <Reasoning className="w-full max-w-full" isStreaming={isReasoningStreaming}>
-              <ReasoningTrigger />
-              <ReasoningContent>{reasoningText}</ReasoningContent>
-            </Reasoning>
+            <ChatReasoning isStreaming={isReasoningStreaming} text={reasoningText} />
           ) : null}
-          {contentParts.map((part, index) => (
-            <ChatMessagePart
-              isAssistant={isAssistant}
-              key={`${message.id}-${index}`}
-              messageId={message.id}
-              part={part}
-            />
-          ))}
+          {isAssistant ? (
+            contentParts.map((part, index) => (
+              <ChatMessagePart
+                isAssistant={isAssistant}
+                key={`${message.id}-${index}`}
+                messageId={message.id}
+                part={part}
+              />
+            ))
+          ) : contentParts.length > 0 ? (
+            <Bubble align="end" variant="muted">
+              <BubbleContent className="chat-user-bubble text-chat-user-foreground">
+                {contentParts.map((part, index) => (
+                  <ChatMessagePart
+                    isAssistant={false}
+                    key={`${message.id}-${index}`}
+                    messageId={message.id}
+                    part={part}
+                  />
+                ))}
+              </BubbleContent>
+            </Bubble>
+          ) : null}
           <MessageFileAttachments files={fileParts} />
         </MessageContent>
       </Message>

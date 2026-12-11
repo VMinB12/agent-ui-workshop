@@ -2,10 +2,17 @@
 
 import type { ChatStatus, UIMessage } from 'ai'
 
-import { Conversation, ConversationContent, ConversationScrollButton } from '@/components/ai-elements/conversation'
 import { MessageSquareIcon } from 'lucide-react'
 
 import type { PromptInputMessage } from '@/components/ai-elements/prompt-input'
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from '@/components/ui/message-scroller'
 import { ChatPrompt } from './chat-prompt'
 import { ChatMessageRow } from './chat-message-row'
 
@@ -29,33 +36,41 @@ export const ChatMessageList = ({
   starterSuggestions,
 }: ChatMessageListProps) => (
   <div className="flex h-full min-h-0 flex-col">
-    <Conversation>
-      <ConversationContent className="gap-8 pt-6 sm:pt-8">
-        {messages.length === 0 ? (
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-10 text-center">
-            <div className="text-muted-foreground">
-              <MessageSquareIcon className="size-9" />
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-base font-semibold tracking-[-0.02em] text-foreground">Start with a prompt</h3>
-              <p className="max-w-md text-sm leading-6 text-muted-foreground">
-                Use the composer below to explore the selected agent and its connected tools.
-              </p>
-            </div>
-          </div>
-        ) : null}
+    <MessageScrollerProvider autoScroll>
+      <MessageScroller className="flex-1">
+        <MessageScrollerViewport>
+          <MessageScrollerContent
+            aria-busy={status === 'submitted' || status === 'streaming'}
+            className="gap-8 p-4 pt-6 sm:p-6 sm:pt-8"
+          >
+            {messages.length === 0 ? (
+              <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-10 text-center">
+                <div className="text-muted-foreground">
+                  <MessageSquareIcon className="size-9" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-base font-semibold tracking-[-0.02em] text-foreground">Start with a prompt</h3>
+                  <p className="max-w-md text-sm leading-6 text-muted-foreground">
+                    Use the composer below to explore the selected agent and its connected tools.
+                  </p>
+                </div>
+              </div>
+            ) : null}
 
-        {messages.map((message) => (
-          <ChatMessageRow
-            isLastAssistantMessage={message.role !== 'user' && message.id === lastAssistantMessageId}
-            key={message.id}
-            message={message}
-            status={status}
-          />
-        ))}
-      </ConversationContent>
-      <ConversationScrollButton />
-    </Conversation>
+            {messages.map((message) => (
+              <MessageScrollerItem key={message.id} messageId={message.id}>
+                <ChatMessageRow
+                  isLastAssistantMessage={message.role !== 'user' && message.id === lastAssistantMessageId}
+                  message={message}
+                  status={status}
+                />
+              </MessageScrollerItem>
+            ))}
+          </MessageScrollerContent>
+        </MessageScrollerViewport>
+        <MessageScrollerButton />
+      </MessageScroller>
+    </MessageScrollerProvider>
 
     <div className="chat-panel-footer shrink-0 px-4 pb-4 pt-3 sm:px-6 sm:pb-6 sm:pt-4">
       <ChatPrompt

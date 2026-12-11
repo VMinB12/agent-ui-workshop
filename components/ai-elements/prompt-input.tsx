@@ -275,20 +275,21 @@ export type PromptInputActionAddAttachmentsProps = ComponentProps<typeof Dropdow
 
 export const PromptInputActionAddAttachments = ({
   label = 'Add photos or files',
+  onClick,
   ...props
 }: PromptInputActionAddAttachmentsProps) => {
   const attachments = usePromptInputAttachments()
 
-  const handleSelect = useCallback(
-    (e: Event) => {
-      e.preventDefault()
-      attachments.openFileDialog()
-    },
-    [attachments],
-  )
-
   return (
-    <DropdownMenuItem {...props} onSelect={handleSelect}>
+    <DropdownMenuItem
+      {...props}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) {
+          attachments.openFileDialog()
+        }
+      }}
+    >
       <ImageIcon className="mr-2 size-4" /> {label}
     </DropdownMenuItem>
   )
@@ -893,7 +894,7 @@ export const PromptInputButton = ({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>{button}</TooltipTrigger>
+      <TooltipTrigger render={button} />
       <TooltipContent side={side}>
         {tooltipContent}
         {shortcut && <span className="ml-2 text-muted-foreground">{shortcut}</span>}
@@ -905,13 +906,11 @@ export const PromptInputButton = ({
 export type PromptInputActionMenuProps = ComponentProps<typeof DropdownMenu>
 export const PromptInputActionMenu = (props: PromptInputActionMenuProps) => <DropdownMenu {...props} />
 
-export type PromptInputActionMenuTriggerProps = PromptInputButtonProps
+export type PromptInputActionMenuTriggerProps = Omit<PromptInputButtonProps, 'tooltip'>
 
 export const PromptInputActionMenuTrigger = ({ className, children, ...props }: PromptInputActionMenuTriggerProps) => (
-  <DropdownMenuTrigger asChild>
-    <PromptInputButton className={className} {...props}>
-      {children ?? <PlusIcon className="size-4" />}
-    </PromptInputButton>
+  <DropdownMenuTrigger render={<PromptInputButton className={className} {...props} />}>
+    {children ?? <PlusIcon className="size-4" />}
   </DropdownMenuTrigger>
 )
 
@@ -956,7 +955,7 @@ export const PromptInputSubmit = ({
   }
 
   const handleClick = useCallback(
-    (e: React.MouseEvent<HTMLButtonElement>) => {
+    (e: Parameters<NonNullable<PromptInputSubmitProps['onClick']>>[0]) => {
       if (isGenerating && onStop) {
         e.preventDefault()
         onStop()
@@ -1019,9 +1018,7 @@ export const PromptInputSelectValue = ({ className, ...props }: PromptInputSelec
 
 export type PromptInputHoverCardProps = ComponentProps<typeof HoverCard>
 
-export const PromptInputHoverCard = ({ openDelay = 0, closeDelay = 0, ...props }: PromptInputHoverCardProps) => (
-  <HoverCard closeDelay={closeDelay} openDelay={openDelay} {...props} />
-)
+export const PromptInputHoverCard = (props: PromptInputHoverCardProps) => <HoverCard {...props} />
 
 export type PromptInputHoverCardTriggerProps = ComponentProps<typeof HoverCardTrigger>
 

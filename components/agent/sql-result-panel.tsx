@@ -80,13 +80,11 @@ export const SqlResultPanel = ({ result }: { result: SqlResultData | null }) => 
           <div className="rounded-2xl border border-border/70 bg-muted/35 px-3 py-2">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-medium tracking-[0.08em] text-muted-foreground">Executed SQL</p>
-              <CollapsibleTrigger asChild>
-                <Button className="gap-1.5 text-muted-foreground" size="xs" type="button" variant="ghost">
-                  {isSqlExpanded ? 'Hide query' : 'Show query'}
-                  <ChevronDownIcon
-                    className={cn('size-3.5 transition-transform', isSqlExpanded ? 'rotate-180' : '')}
-                  />
-                </Button>
+              <CollapsibleTrigger
+                render={<Button className="gap-1.5 text-muted-foreground" size="xs" type="button" variant="ghost" />}
+              >
+                {isSqlExpanded ? 'Hide query' : 'Show query'}
+                <ChevronDownIcon className={cn('size-3.5 transition-transform', isSqlExpanded ? 'rotate-180' : '')} />
               </CollapsibleTrigger>
             </div>
             <CollapsibleContent className="pt-2">
