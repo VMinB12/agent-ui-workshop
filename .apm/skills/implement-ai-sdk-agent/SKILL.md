@@ -39,7 +39,7 @@ Rules:
 
 export const createMyAgent = (writer: UIMessageStreamWriter<WorkshopUIMessage>) =>
   new ToolLoopAgent({
-    model: openai('gpt-5-mini'),
+    model: openai('gpt-6.1-terra'),
     instructions,
     stopWhen: stepCountIs(6),
     tools: {

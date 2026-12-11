@@ -32,7 +32,7 @@ from pydantic_ai.models.openai import OpenAIResponsesModel, OpenAIResponsesModel
 
 agent = pydantic_ai.Agent(
     model=OpenAIResponsesModel(
-        model_name='gpt-5-mini',
+        model_name='gpt-6.1-terra',
         settings=OpenAIResponsesModelSettings(openai_reasoning_summary='auto'),
     ),
     instructions=(

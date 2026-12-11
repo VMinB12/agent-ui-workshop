@@ -79,6 +79,9 @@ export const saveChatSession = (agentId: AgentId, session: StoredChatSession): v
 
   try {
     if (session.messages.length === 0 && session.panelState === undefined) {
+      if (snapshotCache.get(agentId)?.raw === null && storage.getItem(storageKey(agentId)) === null) {
+        return
+      }
       storage.removeItem(storageKey(agentId))
       snapshotCache.set(agentId, { raw: null, session: EMPTY_CHAT_SESSION })
       notify()
@@ -86,6 +89,10 @@ export const saveChatSession = (agentId: AgentId, session: StoredChatSession): v
     }
 
     const raw = JSON.stringify(session)
+    if (snapshotCache.get(agentId)?.raw === raw) {
+      return
+    }
+
     storage.setItem(storageKey(agentId), raw)
     snapshotCache.set(agentId, { raw, session })
     notify()

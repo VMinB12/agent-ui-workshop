@@ -19,7 +19,7 @@ Rules:
 
 export const createArxivAgent = (writer: UIMessageStreamWriter<WorkshopUIMessage>) =>
   new ToolLoopAgent({
-    model: openai('gpt-5-mini'),
+    model: openai('gpt-6.1-terra'),
     providerOptions: {
       openai: {
         reasoningSummary: 'auto',

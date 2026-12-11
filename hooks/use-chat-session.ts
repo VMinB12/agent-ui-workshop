@@ -70,6 +70,10 @@ export const useChatSession = () => {
   useEffect(() => {
     hydratedAgentRef.current = agentId
     setMessages(loadChatSession(agentId).messages)
+
+    return () => {
+      hydratedAgentRef.current = null
+    }
   }, [agentId, setMessages])
 
   const lastAssistantMessageId = messages.findLast((message) => message.role !== 'user')?.id ?? null
