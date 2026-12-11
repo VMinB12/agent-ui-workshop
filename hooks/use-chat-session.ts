@@ -2,28 +2,24 @@
 
 import { useChat } from '@ai-sdk/react'
 import { DefaultChatTransport } from 'ai'
-import { useQueryState } from 'nuqs'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { parseAsStringLiteral, useQueryState } from 'nuqs'
+import { useCallback, useMemo, useState } from 'react'
 
-import { agentDefinitions, agentList, DEFAULT_AGENT_ID, isAgentId, type AgentId } from '@/lib/agents'
+import { AGENT_IDS, agentDefinitions, agentList, DEFAULT_AGENT_ID, type AgentId } from '@/lib/agents'
 import type { WorkshopDataPart, WorkshopUIMessage } from '@/lib/chat-types'
 
 export const useChatSession = () => {
-  const [agentIdParam, setAgentIdParam] = useQueryState('agent')
+  const [agentId, setAgentIdParam] = useQueryState(
+    'agent',
+    parseAsStringLiteral(AGENT_IDS).withDefault(DEFAULT_AGENT_ID),
+  )
   const [panelStateByAgent, setPanelStateByAgent] = useState<Partial<Record<AgentId, unknown>>>({})
 
-  const agentId = isAgentId(agentIdParam) ? agentIdParam : DEFAULT_AGENT_ID
   const activeAgent = agentDefinitions[agentId]
   const activeDataPanel = activeAgent.dataPanel
   const endpoint = activeAgent.buildEndpoint()
 
-  useEffect(() => {
-    if (!isAgentId(agentIdParam)) {
-      void setAgentIdParam(DEFAULT_AGENT_ID, {
-        history: 'replace',
-      })
-    }
-  }, [agentIdParam, setAgentIdParam])
+  const transport = useMemo(() => new DefaultChatTransport({ api: endpoint }), [endpoint])
 
   const updatePanelState = useCallback(
     (dataPart: WorkshopDataPart) => {
@@ -44,7 +40,7 @@ export const useChatSession = () => {
 
   const { messages, sendMessage, stop, status, error } = useChat<WorkshopUIMessage>({
     id: agentId,
-    transport: new DefaultChatTransport({ api: endpoint }),
+    transport,
     onData: (dataPart) => updatePanelState(dataPart as WorkshopDataPart),
   })
 

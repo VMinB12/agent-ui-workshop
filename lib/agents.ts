@@ -18,7 +18,9 @@ const CHAT_API_BASE = (process.env.NEXT_PUBLIC_CHAT_API_BASE_URL?.trim() || 'htt
   '',
 )
 
-export type AgentId = 'sql' | 'arxiv'
+export const AGENT_IDS = ['sql', 'arxiv'] as const
+
+export type AgentId = (typeof AGENT_IDS)[number]
 
 type AgentDataPanelRenderProps<TState> = {
   state: TState

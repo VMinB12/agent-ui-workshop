@@ -2,37 +2,20 @@
 
 import type { ChatStatus, UIMessage } from 'ai'
 
-import { Attachment, AttachmentInfo, AttachmentPreview, Attachments } from '@/components/ai-elements/attachments'
-import { MessageResponse } from '@/components/ai-elements/message'
 import { Persona, type PersonaState } from '@/components/ai-elements/persona'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Message, MessageContent } from '@/components/ui/message'
 import { cn } from '@/lib/utils'
 
+import { ChatAttachments } from './chat-attachments'
 import { getMessageFileParts, groupMessageParts } from './chat-message-parts'
 import { ChatTrace } from './chat-trace'
+import { Markdown } from './markdown'
 
 type ChatMessageRowProps = {
   message: UIMessage
   status: ChatStatus
   isLastAssistantMessage: boolean
-}
-
-const MessageFileAttachments = ({ files }: { files: ReturnType<typeof getMessageFileParts> }) => {
-  if (files.length === 0) {
-    return null
-  }
-
-  return (
-    <Attachments className="mt-3 w-full" variant="list">
-      {files.map((file) => (
-        <Attachment className="rounded-2xl border-border/80 bg-background/70" data={file} key={file.id}>
-          <AttachmentPreview className="rounded-xl" />
-          <AttachmentInfo showMediaType />
-        </Attachment>
-      ))}
-    </Attachments>
-  )
 }
 
 export const ChatMessageRow = ({ message, status, isLastAssistantMessage }: ChatMessageRowProps) => {
@@ -70,9 +53,9 @@ export const ChatMessageRow = ({ message, status, isLastAssistantMessage }: Chat
           {isAssistant ? (
             runs.map((run) =>
               run.type === 'text' ? (
-                <MessageResponse className="chat-assistant-copy" key={run.key}>
+                <Markdown className="chat-assistant-copy" key={run.key}>
                   {run.text}
-                </MessageResponse>
+                </Markdown>
               ) : (
                 <ChatTrace isStreaming={isStreaming} key={run.key} parts={run.parts} />
               ),
@@ -80,11 +63,11 @@ export const ChatMessageRow = ({ message, status, isLastAssistantMessage }: Chat
           ) : userText ? (
             <Bubble align="end" variant="muted">
               <BubbleContent className="chat-user-bubble text-chat-user-foreground">
-                <MessageResponse>{userText}</MessageResponse>
+                <Markdown>{userText}</Markdown>
               </BubbleContent>
             </Bubble>
           ) : null}
-          <MessageFileAttachments files={fileParts} />
+          <ChatAttachments className="mt-1 w-full" files={fileParts} showMediaType />
         </MessageContent>
       </Message>
     </div>

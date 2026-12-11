@@ -2,9 +2,8 @@
 
 import type { ChatStatus, UIMessage } from 'ai'
 
-import { MessageSquareIcon } from 'lucide-react'
+import { BrainIcon, MessageSquareIcon } from 'lucide-react'
 
-import type { PromptInputMessage } from '@/components/ai-elements/prompt-input'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -13,7 +12,8 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@/components/ui/message-scroller'
-import { ChatPrompt } from './chat-prompt'
+import { Trace, TraceIcon, TraceLine, TraceTitle } from '@/components/ui/trace'
+import { ChatPrompt, type PromptSubmitPayload } from './chat-prompt'
 import { ChatMessageRow } from './chat-message-row'
 
 type ChatMessageListProps = {
@@ -21,7 +21,7 @@ type ChatMessageListProps = {
   messages: UIMessage[]
   lastAssistantMessageId: string | null
   onStop: () => void
-  onSubmit: (message: PromptInputMessage) => Promise<void> | void
+  onSubmit: (message: PromptSubmitPayload) => Promise<void> | void
   starterSuggestions: string[]
   status: ChatStatus
 }
@@ -48,7 +48,7 @@ export const ChatMessageList = ({
                 <div className="text-muted-foreground">
                   <MessageSquareIcon className="size-9" />
                 </div>
-                <div className="space-y-2">
+                <div className="flex flex-col gap-2">
                   <h3 className="text-base font-semibold tracking-[-0.02em] text-foreground">Start with a prompt</h3>
                   <p className="max-w-md text-sm leading-6 text-muted-foreground">
                     Use the composer below to explore the selected agent and its connected tools.
@@ -66,6 +66,17 @@ export const ChatMessageList = ({
                 />
               </MessageScrollerItem>
             ))}
+
+            {status === 'submitted' ? (
+              <Trace className="pl-7">
+                <TraceLine status="running">
+                  <TraceIcon>
+                    <BrainIcon />
+                  </TraceIcon>
+                  <TraceTitle>Thinking</TraceTitle>
+                </TraceLine>
+              </Trace>
+            ) : null}
           </MessageScrollerContent>
         </MessageScrollerViewport>
         <MessageScrollerButton />

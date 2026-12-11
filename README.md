@@ -7,9 +7,8 @@ Build and extend AI chat agents with a shared UI. This workshop includes:
 - a Python agent example built with Pydantic AI
 
 The UI uses shadcn/ui's Vega style with Base UI. Shared shadcn components live in
-`components/ui`; the existing `components/ai-elements` folder contains chat-specific
-components retained from AI SDK Elements, including the attachment-aware prompt.
-New AI patterns are composed from shadcn/ui components.
+`components/ui`, and chat UI patterns (`components/chat`) are composed directly from
+them (with `persona` and `suggestion` retained in `components/ai-elements`).
 
 ## Getting Started
 

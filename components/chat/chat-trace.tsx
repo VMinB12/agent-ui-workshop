@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { getToolName, type DynamicToolUIPart, type ReasoningUIPart, type ToolUIPart } from 'ai'
 import { BrainIcon, WrenchIcon } from 'lucide-react'
 
-import { MessageResponse } from '@/components/ai-elements/message'
 import { CodeBlock, CodeBlockContent } from '@/components/ui/code-block'
 import {
   Trace,
@@ -17,6 +16,7 @@ import {
 } from '@/components/ui/trace'
 
 import type { TracePart } from './chat-message-parts'
+import { Markdown } from './markdown'
 
 type ToolPart = ToolUIPart | DynamicToolUIPart
 
@@ -59,7 +59,7 @@ const ReasoningRow = ({ part, isStreaming }: { part: ReasoningUIPart; isStreamin
     <TraceCollapsible open={open ?? running} onOpenChange={setOpen}>
       <TraceCollapsibleTrigger>{line}</TraceCollapsibleTrigger>
       <TraceCollapsibleContent>
-        <MessageResponse>{text}</MessageResponse>
+        <Markdown>{text}</Markdown>
       </TraceCollapsibleContent>
     </TraceCollapsible>
   )
